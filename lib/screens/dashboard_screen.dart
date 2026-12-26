@@ -47,14 +47,49 @@ class _DashboardScreenState extends State<DashboardScreen> {
     if (_quickQuality != EggQualityTag.normal) {
       setState(() => _quickQuality = EggQualityTag.normal);
     }
-    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    ScaffoldMessenger.of(context).showSnackBar(
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.clearSnackBars();
+    messenger.showSnackBar(
       SnackBar(
-        content: Text('+$count Ei (${color.label})$tagNote gespeichert'),
-        duration: const Duration(seconds: 4),
-        action: SnackBarAction(
-          label: 'Rückgängig',
-          onPressed: () => widget.store.deleteEggLog(logId),
+        behavior: SnackBarBehavior.floating,
+        duration: const Duration(milliseconds: 1500),
+        margin: const EdgeInsets.fromLTRB(32, 0, 32, 12),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+        ),
+        content: Row(
+          children: [
+            Expanded(
+              child: Text(
+                '+$count ${color.label.split(' ').first}$tagNote',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            InkWell(
+              onTap: () {
+                messenger.clearSnackBars();
+                widget.store.deleteEggLog(logId);
+              },
+              borderRadius: BorderRadius.circular(12),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                child: Text(
+                  'Rückgängig',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: Theme.of(context).colorScheme.inversePrimary,
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
